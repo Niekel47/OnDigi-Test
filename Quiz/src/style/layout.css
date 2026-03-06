@@ -1,0 +1,59 @@
+.header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header .actions { display: flex; gap: 8px; align-items: center; }
+
+.meta {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 12px;
+  padding: 12px;
+}
+
+.panel {
+  padding: 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.listItem {
+  padding: 10px 10px;
+  border: 1px solid #e6e8ee;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.listItem.active {
+  border-color: #111;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid #e6e8ee;
+  border-radius: 999px;
+  background: #fafbfc;
+}
