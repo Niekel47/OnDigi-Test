@@ -7,7 +7,12 @@ export default function QuizForm({ quiz, onChange }) {
           <input
             value={quiz.name}
             placeholder="e.g. Frontend Fundamentals"
-            onChange={(e) => onChange({ field: "name", value: e.target.value })}
+            onChange={(e) =>
+              onChange({
+                field: "name",
+                value: e.target.value,
+              })
+            }
           />
         </div>
 
@@ -17,7 +22,10 @@ export default function QuizForm({ quiz, onChange }) {
             value={quiz.description}
             placeholder="Short description..."
             onChange={(e) =>
-              onChange({ field: "description", value: e.target.value })
+              onChange({
+                field: "description",
+                value: e.target.value,
+              })
             }
           />
         </div>

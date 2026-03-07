@@ -1,4 +1,4 @@
-
+import { useReducer } from "react";
 
 import "./style/base.css";
 import "./style/layout.css";
@@ -8,21 +8,19 @@ import QuizForm from "./components/QuizForm";
 import QuestionList from "./components/QuestionList";
 import QuestionEditor from "./components/QuestionEditor";
 
+import { initialState } from "./state/initialState";
+import { reducer } from "./state/reducer";
+
 function App() {
-  const mockQuiz = {
-    name: "Frontend Fundamentals Quiz",
-    description: "A short quiz to test basic frontend knowledge.",
-  };
+  const [state, dispatch] = useReducer(reducer, initialState);
 
-  const mockQuestions = [
-    { id: "q1", sortOrder: 1, name: "What does CSS stand for?" },
-    { id: "q2", sortOrder: 2, name: "Which are JavaScript data types?" },
-  ];
+  const quiz = state.quiz;
+  const questions = state.quiz.questions;
 
-  const selectedQuestionId = "q1";
-  const selectedQuestion = mockQuestions.find(
-    (q) => q.id === selectedQuestionId,
+  const selectedQuestion = questions.find(
+    (q) => q.id === state.selectedQuestionId,
   );
+
   return (
     <div className="container">
       <div className="card">
@@ -32,16 +30,35 @@ function App() {
           onExport={() => alert("Export")}
         />
 
-        <QuizForm quiz={mockQuiz} onChange={() => {}} />
+        <QuizForm
+          quiz={quiz}
+          onChange={({ field, value }) =>
+            dispatch({
+              type: "QUIZ_UPDATE_FIELD",
+              field,
+              value,
+            })
+          }
+        />
 
         <div className="main-grid">
           <div className="card panel">
             <QuestionList
-              questions={mockQuestions}
-              selectedQuestionId={selectedQuestionId}
-              onAdd={() => alert("Add question")}
-              onSelect={() => {}}
-              onRemove={() => alert("Remove")}
+              questions={questions}
+              selectedQuestionId={state.selectedQuestionId}
+              onAdd={() => dispatch({ type: "QUESTION_ADD" })}
+              onSelect={(id) =>
+                dispatch({
+                  type: "QUESTION_SELECT",
+                  id,
+                })
+              }
+              onRemove={(id) =>
+                dispatch({
+                  type: "QUESTION_REMOVE",
+                  id,
+                })
+              }
             />
           </div>
 
