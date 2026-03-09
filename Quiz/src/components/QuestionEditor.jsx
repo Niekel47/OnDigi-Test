@@ -22,15 +22,22 @@ export default function QuestionEditor({ question }) {
 
       <div className="col">
         <label>Description</label>
-        <textarea value="" readOnly placeholder="" />
+        <textarea value={question.description} readOnly />
+      </div>
+
+      <div className="col">
+        <label>Sort Order</label>
+        <input value={question.sortOrder} readOnly />
       </div>
 
       <div className="col">
         <h2 className="h2">Options</h2>
+        <p className="muted">(Step 3) Chưa làm options.</p>
       </div>
 
       <div className="col">
         <h2 className="h2">Correct answers</h2>
+        <p className="muted">(Step 3) Chưa làm correct answers.</p>
       </div>
     </div>
   );
