@@ -63,7 +63,17 @@ function App() {
           </div>
 
           <div className="card panel">
-            <QuestionEditor question={selectedQuestion} />
+            <QuestionEditor
+              question={selectedQuestion}
+              onChange={({ id, field, value }) =>
+                dispatch({
+                  type: "QUESTION_UPDATE_FIELD",
+                  id,
+                  field,
+                  value,
+                })
+              }
+            />
           </div>
         </div>
       </div>

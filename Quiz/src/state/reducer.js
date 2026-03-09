@@ -71,6 +71,29 @@ export function reducer(state, action) {
       };
     }
 
+    case "QUESTION_UPDATE_FIELD": {
+      const updatedQuestions = state.quiz.questions.map((question) => {
+        if (question.id !== action.id) return question;
+
+        return {
+          ...question,
+          [action.field]: action.value,
+        };
+      });
+
+      return {
+        ...state,
+        quiz: {
+          ...state.quiz,
+          questions: updatedQuestions,
+        },
+        ui: {
+          ...state.ui,
+          dirty: true,
+        },
+      };
+    }
+
     default:
       return state;
   }

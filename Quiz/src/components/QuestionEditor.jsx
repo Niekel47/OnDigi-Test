@@ -1,4 +1,4 @@
-export default function QuestionEditor({ question }) {
+export default function QuestionEditor({ question, onChange }) {
   if (!question) {
     return (
       <div className="col">
@@ -17,27 +17,53 @@ export default function QuestionEditor({ question }) {
 
       <div className="col">
         <label>Name*</label>
-        <input value={question.name} readOnly />
+        <input
+          value={question.name}
+          onChange={(e) =>
+            onChange({
+              id: question.id,
+              field: "name",
+              value: e.target.value,
+            })
+          }
+        />
       </div>
 
       <div className="col">
         <label>Description</label>
-        <textarea value={question.description} readOnly />
+        <textarea
+          value={question.description}
+          onChange={(e) =>
+            onChange({
+              id: question.id,
+              field: "description",
+              value: e.target.value,
+            })
+          }
+        />
       </div>
 
       <div className="col">
         <label>Sort Order</label>
-        <input value={question.sortOrder} readOnly />
+        <input
+          type="number"
+          value={question.sortOrder}
+          onChange={(e) =>
+            onChange({
+              id: question.id,
+              field: "sortOrder",
+              value: Number(e.target.value),
+            })
+          }
+        />
       </div>
 
       <div className="col">
         <h2 className="h2">Options</h2>
-        <p className="muted">(Step 3) Chưa làm options.</p>
       </div>
 
       <div className="col">
         <h2 className="h2">Correct answers</h2>
-        <p className="muted">(Step 3) Chưa làm correct answers.</p>
       </div>
     </div>
   );
