@@ -94,6 +94,154 @@ export function reducer(state, action) {
       };
     }
 
+    case "OPTION_ADD": {
+      const updatedQuestions = state.quiz.questions.map((question) => {
+        if (question.id !== action.questionId) return question;
+
+        const nextOptionNumber = question.options.length + 1;
+
+        const newOption = {
+          id: `o-${Date.now()}`,
+          value: `option_${nextOptionNumber}`,
+          label: `Option ${nextOptionNumber}`,
+          sortOrder: nextOptionNumber,
+        };
+
+        return {
+          ...question,
+          options: [...question.options, newOption],
+        };
+      });
+
+      return {
+        ...state,
+        quiz: {
+          ...state.quiz,
+          questions: updatedQuestions,
+        },
+        ui: {
+          ...state.ui,
+          dirty: true,
+        },
+      };
+    }
+
+    case "OPTION_UPDATE_FIELD": {
+      const updatedQuestions = state.quiz.questions.map((question) => {
+        if (question.id !== action.questionId) return question;
+
+        const oldOption = question.options.find(
+          (option) => option.id === action.optionId,
+        );
+
+        const updatedOptions = question.options.map((option) => {
+          if (option.id !== action.optionId) return option;
+
+          return {
+            ...option,
+            [action.field]: action.value,
+          };
+        });
+
+        let updatedCorrectOptionValues = question.correctOptionValues;
+
+        if (
+          action.field === "value" &&
+          oldOption &&
+          question.correctOptionValues.includes(oldOption.value)
+        ) {
+          updatedCorrectOptionValues = question.correctOptionValues.map(
+            (value) => (value === oldOption.value ? action.value : value),
+          );
+        }
+
+        return {
+          ...question,
+          options: updatedOptions,
+          correctOptionValues: updatedCorrectOptionValues,
+        };
+      });
+
+      return {
+        ...state,
+        quiz: {
+          ...state.quiz,
+          questions: updatedQuestions,
+        },
+        ui: {
+          ...state.ui,
+          dirty: true,
+        },
+      };
+    }
+
+    case "OPTION_REMOVE": {
+      const updatedQuestions = state.quiz.questions.map((question) => {
+        if (question.id !== action.questionId) return question;
+
+        const optionToRemove = question.options.find(
+          (option) => option.id === action.optionId,
+        );
+
+        const filteredOptions = question.options.filter(
+          (option) => option.id !== action.optionId,
+        );
+
+        const updatedCorrectOptionValues = optionToRemove
+          ? question.correctOptionValues.filter(
+              (value) => value !== optionToRemove.value,
+            )
+          : question.correctOptionValues;
+
+        return {
+          ...question,
+          options: filteredOptions,
+          correctOptionValues: updatedCorrectOptionValues,
+        };
+      });
+
+      return {
+        ...state,
+        quiz: {
+          ...state.quiz,
+          questions: updatedQuestions,
+        },
+        ui: {
+          ...state.ui,
+          dirty: true,
+        },
+      };
+    }
+
+    case "TOGGLE_CORRECT_OPTION": {
+      const updatedQuestions = state.quiz.questions.map((question) => {
+        if (question.id !== action.questionId) return question;
+
+        const isChecked = question.correctOptionValues.includes(action.value);
+
+        const updatedCorrectOptionValues = isChecked
+          ? question.correctOptionValues.filter((value) => value !== action.value)
+          : [...question.correctOptionValues, action.value];
+
+        return {
+          ...question,
+          correctOptionValues: updatedCorrectOptionValues,
+        };
+      });
+
+      return {
+        ...state,
+        quiz: {
+          ...state.quiz,
+          questions: updatedQuestions,
+        },
+        ui: {
+          ...state.ui,
+          dirty: true,
+        },
+      };
+    }
+
     default:
       return state;
   }

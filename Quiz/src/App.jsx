@@ -73,6 +73,35 @@ function App() {
                   value,
                 })
               }
+              onAddOption={(questionId) =>
+                dispatch({
+                  type: "OPTION_ADD",
+                  questionId,
+                })
+              }
+              onUpdateOption={({ questionId, optionId, field, value }) =>
+                dispatch({
+                  type: "OPTION_UPDATE_FIELD",
+                  questionId,
+                  optionId,
+                  field,
+                  value,
+                })
+              }
+              onRemoveOption={({ questionId, optionId }) =>
+                dispatch({
+                  type: "OPTION_REMOVE",
+                  questionId,
+                  optionId,
+                })
+              }
+              onToggleCorrectOption={({ questionId, value }) =>
+                dispatch({
+                  type: "TOGGLE_CORRECT_OPTION",
+                  questionId,
+                  value,
+                })
+              }
             />
           </div>
         </div>
